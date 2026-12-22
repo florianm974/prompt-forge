@@ -489,8 +489,10 @@ function syncThemeIcons() {
   }
   const moon = document.getElementById("icon-moon");
   const sun = document.getElementById("icon-sun");
-  if (moon) moon.style.display = isLight ? "none" : "block";
-  if (sun) sun.style.display = isLight ? "block" : "none";
+  const auto = document.getElementById("icon-auto");
+  if (moon) moon.style.display = themeMode === "dark" ? "block" : "none";
+  if (sun) sun.style.display = themeMode === "light" ? "block" : "none";
+  if (auto) auto.style.display = themeMode === "auto" ? "block" : "none";
 }
 
 themeMedia.addEventListener("change", syncThemeIcons);

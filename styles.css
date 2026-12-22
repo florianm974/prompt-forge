@@ -443,7 +443,7 @@ body::before {
 }
 
 .theme-icon { width: 16px; height: 16px; }
-.theme-icon.sun { display: none; }
+.theme-icon.sun, .theme-icon.auto { display: none; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
