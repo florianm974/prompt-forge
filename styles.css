@@ -2,43 +2,11 @@
   margin: 0; padding: 0; box-sizing: border-box;
 }
 
-:root {
-  --bg: #0a0a0a;
-  --surface: #141414;
-  --surface2: #1d1d1d;
-  --gold: #ff3d3d;
-  --gold-light: #ff6b6b;
-  --gold-glow: rgba(255,61,61,.14);
-  --purple: #ff3d3d;
-  --purple-soft: #ff6b6b;
-  --text: #f4f4f4;
-  --text-soft: #a3a3a3;
-  --text-muted: #6e6e6e;
-  --border: rgba(255,255,255,.16);
-  --border-soft: rgba(255,255,255,.08);
-}
-
-html.light {
-  --bg: #f4f4f4;
-  --surface: #ececec;
-  --surface2: #e2e2e2;
-  --gold: #dc2626;
-  --gold-light: #b91c1c;
-  --gold-glow: rgba(220,38,38,.12);
-  --purple: #dc2626;
-  --purple-soft: #b91c1c;
-  --text: #111;
-  --text-soft: #444;
-  --text-muted: #777;
-  --border: rgba(0,0,0,.16);
-  --border-soft: rgba(0,0,0,.08);
-}
-
 html { scroll-behavior: smooth; }
 
 body {
   background: var(--bg);
-  color: var(--text);
+  color: var(--fg);
   transition: background 0.4s, color 0.4s;
   font-family: "Space Grotesk", system-ui, sans-serif;
   min-height: 100vh;
@@ -50,7 +18,7 @@ body::before {
   content: "";
   position: fixed;
   inset: 0;
-  background-image: radial-gradient(var(--border) 1px, transparent 1.4px);
+  background-image: radial-gradient(var(--line) 1px, transparent 1.4px);
   background-size: 30px 30px;
   -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, #000 0%, transparent 75%);
   mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, #000 0%, transparent 75%);
@@ -80,7 +48,7 @@ body::before {
   font-weight: 400;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--gold-light);
+  color: var(--accent-soft);
   margin-bottom: 0.4rem;
 }
 
@@ -105,16 +73,16 @@ body::before {
 .orn-divider::before, .orn-divider::after {
   content: "";
   flex: 1; height: 1px;
-  background: linear-gradient(to right, transparent, var(--gold) 40%, var(--gold) 60%, transparent);
+  background: linear-gradient(to right, transparent, var(--accent) 40%, var(--accent) 60%, transparent);
 }
-.orn-divider span { color: var(--gold); font-size: .85rem; display: flex; align-items: center; gap: .6rem; }
+.orn-divider span { color: var(--accent); font-size: .85rem; display: flex; align-items: center; gap: .6rem; }
 
 /* ── Mode tabs ── */
 .mode-tabs {
   display: flex;
   gap: 0;
   margin-bottom: 2.5rem;
-  border: 1px solid var(--border-soft);
+  border: 1px solid var(--line-soft);
   animation: fadeDown 0.9s 0.1s cubic-bezier(0.22, 1, 0.36, 1) both;
   overflow: hidden;
 }
@@ -131,12 +99,12 @@ body::before {
   color: var(--text-muted);
   cursor: pointer;
   transition: background 0.3s, color 0.3s;
-  border-right: 1px solid var(--border-soft);
+  border-right: 1px solid var(--line-soft);
 }
 .mode-tab:last-child { border-right: none; }
 .mode-tab.active {
-  background: var(--gold-glow);
-  color: var(--gold);
+  background: var(--accent-dim);
+  color: var(--accent);
 }
 .mode-tab:hover:not(.active) {
   background: rgba(201,169,110,.03);
@@ -158,7 +126,7 @@ body::before {
 /* ── Panel ── */
 .panel {
   background: var(--surface);
-  border: 1px solid var(--border-soft);
+  border: 1px solid var(--line-soft);
   padding: 1.5rem;
   position: relative;
   transition: border-color .35s;
@@ -170,7 +138,7 @@ body::before {
   font-size: 10px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--purple-soft);
+  color: var(--accent-soft);
   margin-bottom: 1.2rem;
 }
 
@@ -183,7 +151,7 @@ body::before {
   font-size: 9px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--purple-soft);
+  color: var(--accent-soft);
   margin-bottom: 6px;
 }
 
@@ -191,9 +159,9 @@ body::before {
 .field select,
 .field textarea {
   width: 100%;
-  background: var(--surface2);
-  border: 1px solid var(--border-soft);
-  color: var(--text);
+  background: var(--surface-2);
+  border: 1px solid var(--line-soft);
+  color: var(--fg);
   font-family: "Space Grotesk", system-ui, sans-serif;
   font-size: 14px;
   padding: 9px 12px;
@@ -205,7 +173,7 @@ body::before {
 .field input:focus,
 .field select:focus,
 .field textarea:focus {
-  border-color: var(--gold);
+  border-color: var(--accent);
   box-shadow: 0 0 20px rgba(201,169,110,.06);
 }
 
@@ -213,8 +181,8 @@ body::before {
 
 /* ── Tags input ── */
 .tags-wrap {
-  background: var(--surface2);
-  border: 1px solid var(--border-soft);
+  background: var(--surface-2);
+  border: 1px solid var(--line-soft);
   padding: 6px 10px;
   display: flex;
   flex-wrap: wrap;
@@ -224,14 +192,14 @@ body::before {
   transition: border-color .25s;
   cursor: text;
 }
-.tags-wrap:focus-within { border-color: var(--gold); }
+.tags-wrap:focus-within { border-color: var(--accent); }
 
 .tag {
-  background: var(--gold-glow);
-  border: 1px solid var(--border);
+  background: var(--accent-dim);
+  border: 1px solid var(--line);
   padding: 2px 8px;
   font-size: 12px;
-  color: var(--text);
+  color: var(--fg);
   display: flex;
   align-items: center;
   gap: 5px;
@@ -248,13 +216,13 @@ body::before {
   padding: 0;
   transition: color .2s;
 }
-.tag-remove:hover { color: var(--gold); }
+.tag-remove:hover { color: var(--accent); }
 
 .tags-input {
   background: transparent;
   border: none;
   outline: none;
-  color: var(--text);
+  color: var(--fg);
   font-family: "Space Grotesk", system-ui, sans-serif;
   font-size: 14px;
   flex: 1;
@@ -274,7 +242,7 @@ body::before {
 
 .tpl-btn {
   background: transparent;
-  border: 1px solid var(--border-soft);
+  border: 1px solid var(--line-soft);
   padding: 5px 12px;
   font-family: "JetBrains Mono", monospace;
   font-size: 9px;
@@ -285,16 +253,16 @@ body::before {
   transition: background .25s, border-color .25s, color .25s;
 }
 .tpl-btn:hover {
-  background: var(--gold-glow);
-  border-color: var(--gold);
-  color: var(--gold);
+  background: var(--accent-dim);
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 /* ── Output panel ── */
 .output-panel {
   grid-column: 1 / -1;
   background: var(--surface);
-  border: 1px solid var(--border-soft);
+  border: 1px solid var(--line-soft);
   padding: 1.5rem;
   transition: border-color .35s;
 }
@@ -312,14 +280,14 @@ body::before {
   font-size: 10px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--purple-soft);
+  color: var(--accent-soft);
 }
 
 .output-actions { display: flex; gap: 8px; }
 
 .action-btn {
   background: transparent;
-  border: 1px solid var(--border-soft);
+  border: 1px solid var(--line-soft);
   padding: 6px 14px;
   font-family: "JetBrains Mono", monospace;
   font-size: 9px;
@@ -330,22 +298,22 @@ body::before {
   transition: background .25s, border-color .25s, color .25s;
 }
 .action-btn:hover {
-  background: var(--gold-glow);
-  border-color: var(--gold);
-  color: var(--gold);
+  background: var(--accent-dim);
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .action-btn.copied {
-  color: var(--gold);
-  border-color: var(--gold);
+  color: var(--accent);
+  border-color: var(--accent);
 }
 
 .output-text {
-  background: var(--surface2);
-  border: 1px solid var(--border-soft);
+  background: var(--surface-2);
+  border: 1px solid var(--line-soft);
   padding: 1.2rem;
   font-size: 15px;
-  color: var(--text);
+  color: var(--fg);
   line-height: 1.8;
   min-height: 100px;
   white-space: pre-wrap;
@@ -372,7 +340,7 @@ body::before {
   font-size: 10px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--purple-soft);
+  color: var(--accent-soft);
 }
 
 .history-list {
@@ -383,7 +351,7 @@ body::before {
 
 .history-item {
   background: var(--surface);
-  border: 1px solid var(--border-soft);
+  border: 1px solid var(--line-soft);
   padding: 12px 16px;
   width: 100%;
   text-align: left;
@@ -397,8 +365,8 @@ body::before {
   transition: background .25s, border-color .25s;
 }
 .history-item:hover {
-  background: var(--gold-glow);
-  border-color: var(--gold);
+  background: var(--accent-dim);
+  border-color: var(--accent);
 }
 
 .history-text {
@@ -447,7 +415,7 @@ body::before {
 .action-btn:focus-visible,
 .tags-input:focus-visible,
 #theme-btn:focus-visible {
-  outline: 1px solid var(--gold);
+  outline: 1px solid var(--accent);
   outline-offset: 2px;
 }
 
@@ -457,7 +425,7 @@ body::before {
   right: 1.2rem;
   z-index: 100;
   background: transparent;
-  border: 1px solid var(--border-soft);
+  border: 1px solid var(--line-soft);
   width: 36px;
   height: 36px;
   display: flex;
@@ -469,9 +437,9 @@ body::before {
 }
 
 .theme-btn:hover {
-  background: var(--gold-glow);
-  border-color: var(--gold);
-  color: var(--gold);
+  background: var(--accent-dim);
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .theme-icon { width: 16px; height: 16px; }

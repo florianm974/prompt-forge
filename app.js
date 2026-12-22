@@ -460,13 +460,15 @@ function clearHistory() {
 function toggleTheme() {
   const isLight = document.documentElement.classList.toggle("light");
   try {
-    localStorage.setItem("pf_theme", isLight ? "light" : "dark");
+    localStorage.setItem("theme", isLight ? "light" : "dark");
   } catch {}
   syncThemeIcons();
 }
 
 function syncThemeIcons() {
   const isLight = document.documentElement.classList.contains("light");
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute("content", isLight ? "#f4f4f4" : "#0a0a0a");
   const moon = document.getElementById("icon-moon");
   const sun = document.getElementById("icon-sun");
   if (moon) moon.style.display = isLight ? "none" : "block";
@@ -638,9 +640,15 @@ function bindEvents() {
   });
 }
 
-if (localStorage.getItem("pf_theme") === "light") {
-  document.documentElement.classList.add("light");
-}
+try {
+  const stored =
+    localStorage.getItem("theme") || localStorage.getItem("pf_theme");
+  if (stored === "light") document.documentElement.classList.add("light");
+  if (!localStorage.getItem("theme") && stored) {
+    localStorage.setItem("theme", stored);
+    localStorage.removeItem("pf_theme");
+  }
+} catch {}
 
 document.addEventListener("DOMContentLoaded", () => {
   bindModeKeyboardNavigation();
