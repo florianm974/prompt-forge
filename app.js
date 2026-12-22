@@ -457,23 +457,43 @@ function clearHistory() {
   renderHistory();
 }
 
+let themeMode = "auto";
+const themeMedia = window.matchMedia("(prefers-color-scheme: light)");
+
+function themeIsLight() {
+  return themeMode === "light" || (themeMode === "auto" && themeMedia.matches);
+}
+
 function toggleTheme() {
-  const isLight = document.documentElement.classList.toggle("light");
-  try {
-    localStorage.setItem("theme", isLight ? "light" : "dark");
-  } catch {}
+  themeMode = themeMode === "auto" ? "light" : themeMode === "light" ? "dark" : "auto";
+  try { localStorage.setItem("theme", themeMode); } catch {}
   syncThemeIcons();
 }
 
 function syncThemeIcons() {
-  const isLight = document.documentElement.classList.contains("light");
+  const isLight = themeIsLight();
+  document.documentElement.classList.toggle("light", isLight);
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.setAttribute("content", isLight ? "#f4f4f4" : "#0a0a0a");
+  const button = document.getElementById("theme-btn");
+  const labels = {
+    auto: "Thème automatique",
+    light: "Thème clair — cliquer pour le thème sombre",
+    dark: "Thème sombre — cliquer pour le thème automatique",
+  };
+  if (button) {
+    button.setAttribute("aria-label", labels[themeMode]);
+    button.title = labels[themeMode];
+    button.dataset.themeMode = themeMode;
+    button.setAttribute("aria-pressed", String(themeMode === "light"));
+  }
   const moon = document.getElementById("icon-moon");
   const sun = document.getElementById("icon-sun");
   if (moon) moon.style.display = isLight ? "none" : "block";
   if (sun) sun.style.display = isLight ? "block" : "none";
 }
+
+themeMedia.addEventListener("change", syncThemeIcons);
 
 function bindModeKeyboardNavigation() {
   const tabs = [...document.querySelectorAll(".mode-tab")];
@@ -641,9 +661,8 @@ function bindEvents() {
 }
 
 try {
-  const stored =
-    localStorage.getItem("theme") || localStorage.getItem("pf_theme");
-  if (stored === "light") document.documentElement.classList.add("light");
+  const stored = localStorage.getItem("theme") || localStorage.getItem("pf_theme");
+  if (stored === "light" || stored === "dark" || stored === "auto") themeMode = stored;
   if (!localStorage.getItem("theme") && stored) {
     localStorage.setItem("theme", stored);
     localStorage.removeItem("pf_theme");
